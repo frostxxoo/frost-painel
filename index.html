@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Painel Free Fire</title>
+</head>
+<body>
+<h1>Painel Free Fire - Teste de Comandos</h1>
+<button onclick="enviarComando('sensiUp')">Aumentar Sensibilidade</button>
+<button onclick="enviarComando('aimAssist')">Ativar Aim Assist</button>
+<div id="resposta"></div>
+
+<script>
+async function enviarComando(comando) {
+  const endpoint = '/api/commands';
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ comando, timestamp: Date.now() })
+  });
+  const json = await response.json();
+  document.getElementById('resposta').innerText = json.message;
+}
+</script>
+</body>
+</html>
