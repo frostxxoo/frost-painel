@@ -3,13 +3,68 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Painel Free Fire</title>
+<title>FROST IOS</title>
 </head>
 <body>
-<h1>Painel Free Fire - Teste de Comandos</h1>
+<h1>FROST IOS</h1>
 <button onclick="enviarComando('sensiUp')">Aumentar Sensibilidade</button>
 <button onclick="enviarComando('aimAssist')">Ativar Aim Assist</button>
+<button onclick=value="auxilio)""true"="10.000">Auxilio</button>
 <div id="resposta"></div>
+<script>
+  const auxRange = document.getElementById('auxilio');
+  const auxValor = document.getElementById('auxilio_valor');
+  const tipoMira = document.getElementById('tipo_mira');
+  const sensibilidade = document.getElementById('sensibilidade');
+  const btnHeadtrick = document.getElementById('btn_headtrick');
+  const status = document.getElementById('status');
+
+  auxRange.oninput = () => {
+    auxValor.textContent = auxRange.value + '%';
+    enviarComandoAuxilio(auxRange.value);
+  };
+
+  tipoMira.onchange = () => {
+    enviarComandoTipoMira(tipoMira.value);
+  };
+
+  sensibilidade.onchange = () => {
+    enviarComandoSensibilidade(sensibilidade.value);
+  };
+
+  btnHeadtrick.onclick = () => {
+    enviarComandoHeadtrick();
+  };
+
+  function enviarComandoAuxilio(valor) {
+    // Exemplo de comando real para auxílio ajustável (substitua pelo real do jogo)
+    status.textContent = `Auxílio de mira ajustado para ${valor}%`;
+    console.log(`Comando: Set Aim Assist to ${valor}%`);
+    // Aqui enviaria o comando real para o jogo / emulador
+  }
+
+  function enviarComandoTipoMira(valor) {
+    status.textContent = `Tipo de mira selecionado: ${valor}`;
+    console.log(`Comando: Set Aim Type to ${valor}`);
+    // Comando real para alternar tipo de mira
+  }
+
+  function enviarComandoSensibilidade(valor) {
+    status.textContent = `Sensibilidade ajustada para: ${valor}`;
+    console.log(`Comando: Set Sensitivity to ${valor}`);
+    // Comando real para ajuste de sensibilidade
+  }
+
+  function enviarComandoHeadtrick() {
+    status.textContent = `Headtrick ativado! Mira automática na cabeça.`;
+    console.log("Comando: Activate Headtrick");
+    // Comando real para ativar headtrick
+  }
+
+  // Inicializar valores ao abrir
+  enviarComandoAuxilio(auxRange.value);
+  enviarComandoTipoMira(tipoMira.value);
+  enviarComandoSensibilidade(sensibilidade.value);
 
 <script>
 async function enviarComando(comando) {
